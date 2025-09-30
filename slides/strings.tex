@@ -1,0 +1,34 @@
+% Author: Antonis Antonopoulos, 2018
+\frame{
+    \frametitle{Sequence Similarity Problems}
+    
+    }
+
+\frame{
+    \frametitle{The Alignment Gadget}
+    
+    \begin{definition}{Alignment Gadget}
+     Let $\delta$ be a similarity measure. The measure $\delta$ admits an \textbf{Alignment Gadget}, if
+     the following hold:
+     \begin{itemize}
+      \item Given $x_1,\dots,x_n \in \mathcal{I}_{t_{X}}$ $y_1,\dots,y_m \in \mathcal{I}_{t_{Y}}$, $m \le n$, and types
+      $t_{X}=(\ell_X, s_X), t_{Y}=(\ell_Y, s_Y)$ we can produce new instances $x=GA_{X}^{m,t_{Y}}(x_1,\dots,x_n)$ and
+      $y=GA_{Y}^{m,t_{X}}(y_1,\dots,y_m)$ such that: 
+      $$\min_{A \in \mathcal{A}_{n,m}} \delta(A) \le \delta(x,y) -C \le \min_{A \in \mathcal{S}_{n,m}} \delta(A)$$
+      \item $type(x)$ and $type(y)$ depend only on $n,m,t_X, t_Y$.
+      \item The construction runs in $\bO{n(\ell_X+\ell_Y)}$.
+     \end{itemize}
+
+    \end{definition}
+}
+
+\frame{
+    \frametitle{The Alignment Gadget}
+    
+    \begin{theorem}{Bringmann, Kunnemann, 2015}
+     Let $\delta$ be a similarity measure admitting an alignment gadget. 
+     For no $\varepsilon>0$ the problem of computing $\delta(x,y)$ can be solved in time $\bO{m^{2-\varepsilon}}$ unless
+     $\mathtt{OVH}$ fails.
+    \end{theorem}
+
+    }

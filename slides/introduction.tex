@@ -1,0 +1,110 @@
+% Author: Antonis Antonopoulos, 2018
+\frame{
+    \frametitle{Introduction}
+ \begin{itemize}
+ \item The time hierarchy Theorem states that there are problems solved in $T(n)$, for a constructible function $T$, but not in $\bO{T^{1-\varepsilon}(n)}$, for $\varepsilon>0$.
+ \vfill
+ \item All known $b^n$-time $\kSAT$ algorithms have: $\lim_{k\to\infty}b=2$ (all the results are of the form $\bOs{2^{n-\frac{cn}{k}}}$).
+ \vfill
+ \item $\NP$-hardness is a useful tool for polynomial time hardness, but it doesn't capture non-polynomial times. For example, 
+      an $\bOs{2^{\sqrt{n}}}$ algorithm for $\kSAT$ would be a great advancement. It would be difficult
+      the $\cP$ vs $\NP$ conjecture to be strong enough to prove exponential lower bounds for \texttt{kSAT}.
+      \vfill
+ \item The optimality conjecture of the exponential-time $\kSAT$ algorithms is formalized as the Strong Exponential Time Hypothesis (\textit{Impagliazzo, Paturi, 2001}). 
+ \end{itemize}
+}
+
+\frame{
+    \frametitle{Introduction}
+    \vfill
+\begin{definition}{Exponential Time Hypothesis [\ETH]}
+There exists an $\varepsilon>0$ such that $\mathtt{3SAT}$ requires $2^{\varepsilon n}$ time.
+\end{definition}
+\vfill
+\begin{definition}{Strong Exponential Time Hypothesis [\SETH]}
+For all $\varepsilon>0$ there exists a $k \ge 3$ such that $\mathtt{kSAT}$ requires $2^{(1-\varepsilon)n}$ time.
+\end{definition}
+
+}
+
+\frame{
+    \frametitle{Introduction}
+  \begin{itemize}
+  \vfill
+   \item Other problems in $\cP$ have similar behaviour:
+   \pause \vfill
+   \item The Edit Distance problem, for example, admits a classical DP  $\bO{n^2}$ algorithm (\textit{Wagner, Fisher 1974}), but till today the best improvement is 
+   $\bO{n^2/\log^2 n}$ (\textit{Masek, Paterson 1980}).
+   \pause\vfill
+   \item Similar observations hold for the Longest Common Subsequence Problem (LCS).
+   \pause\vfill
+   \item The $\TSUM$ problem: \textit{Given a set $S$ of integers, are there $x,y,z \in S$ such that $x+y+z=0$?} We have a trivial $\bO{n^2\log n}$
+   algorithm, and the best known runs in $\bO{n^2(\log\log n)^2/ \log^2 n}$ (\textit{Baran, Demaine, Patrascu}, 2008).
+
+        \end{itemize}
+}
+
+
+  \frame{
+    \frametitle{Introduction}
+      \begin{itemize}
+   \item The Colinearity Problem in Computational Geometry: \textit{Given $n$ points in the plane, are any three colinear?} The best known algorithms runs in $n^{2-o(1)}$.
+   \pause\vfill
+   \item The $\APSP$ (All-Pairs Shortest Paths) Problem. There is the classical DP $\bO{n^3}$ algorithm (Floyd, Warshall, 1962). Best known algorithm runs in
+   $\bO{n^3/exp(\sqrt{\log n})}$ (Williams 2014), using Circuit Complexity tools, namely the Razborov-Smolensky polynomials.
+   \pause\vfill
+   \item For any of these problems, is there a complexity theoretic reason (a.k.a. barrier) to obtaining a better algorithm?
+   \vfill\pause
+   \item Or else, \textbf{is the reason for this hardness the same for all -or even for some- these problems?}
+    \end{itemize}
+    
+    
+    }
+  
+  
+  
+\frame{
+    \frametitle{Introduction}
+  \metroset{block=fill}
+  \begin{alertblock}{Fine-Grained Approach}
+      \begin{itemize}
+       \item Start with a problem solvable in $\bO{t(n)}$, and nothing much better known, and formulate a \emph{hypothesis}.
+       \item Connect this problem to others via \emph{fine-grained reductions}, so that for a problem
+	     having an $\bO{T(n)}$ algorithm, obtaining an $\bO{T^{1-\varepsilon}(n)}$ algorithm for $\varepsilon > 0$, would 
+	     violate the hypothesis.
+	     \vfill
+      \end{itemize}
+  \end{alertblock}
+ \pause
+ \begin{itemize}
+ \vfill
+ \item $\cP$ vs $\NP$ is model indepedent, but in a fine-grained analysis, the precise computational model \emph{does} matter.
+        \vfill
+ \item We use the \emph{Word RAM model} with $\bO{\log n}$ bit words
+       \\\small{(i.e. operations on $\bO{\log n}$ bit chunks of data in constant time).}
+\end{itemize}
+}
+
+\frame{
+    \frametitle{Fine-Grained Standard Conjectures}
+    
+\metroset{block=fill}     
+\begin{alertblock}{SETH}
+For all $\varepsilon>0$ there exists a $k \ge 3$ such that $\mathtt{kSAT}$ requires $2^{(1-\varepsilon)n}$ time.
+\end{alertblock}
+\vfill    
+\metroset{block=fill}     
+\begin{alertblock}{The 3SUM Conjecture}
+Any algorithm requires $n^{2-o(1)}$ time to determine whether a set $S\subset \{-n^3,\cdots,n^3\}$ of integers of size $|S|=n$ contains 3 distinct elements $a,b,c \in S$ such that $a+b=c$.
+\end{alertblock}
+\vfill
+\metroset{block=fill}     
+\begin{alertblock}{APSP Conjecture}
+Any algorithm requires $n^{3-o(1)}$ time to compute the distances between every pair of vertices in an $n$ node graph with edge weights in $\{1,\dots,n^c\}$, for some constant $c$.
+\end{alertblock}
+
+\begin{itemize}
+ \item These conjectures can be extended to randomized algorithms.
+\end{itemize}
+
+}

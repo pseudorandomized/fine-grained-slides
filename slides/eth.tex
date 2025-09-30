@@ -1,0 +1,113 @@
+% Author: Antonis Antonopoulos, 2018
+\frame{
+    \frametitle{Exponential Time Hypothesis}
+\begin{itemize}
+    \item We need a more strict formalization to work with:
+    \item Let: $$s_k=\inf\{ c\ |\ \text{there is a }\bOs{2^{c\cdot n}}\text{ algorithm for }\mathtt{kSAT}\text{ with }n\text{ variables}\}$$
+    \item Then: 
+
+ \pause
+\begin{minipage}[t]{0.48\linewidth}
+      \begin{definition}{ETH}
+       $$s_3 > 0$$
+      \end{definition}
+\end{minipage}%
+\hfill%
+\pause
+\begin{minipage}[t]{0.48\linewidth}
+      \begin{definition}{SETH}
+       $$\lim_{k\to\infty}s_k=1$$
+      \end{definition}
+\end{minipage}
+
+\end{itemize}
+}
+
+\frame{
+    \frametitle{The Need for Sparsification}
+
+    \begin{itemize}
+     \item Can we relate \textsc{SETH} to \ETH?
+     \item Recall the classic reduction from $\NP$-completeness theory:
+	\metroset{block=fill}    
+	\begin{alertblock}{Theorem}
+	    If $\TSAT$ can be solved in polynomial time, then so can $\kSAT$, for every $k \ge 3$.
+	 \end{alertblock}
+      {\small\item Can we say the same for subexponential time solvability?
+      \pause
+      \item Recall the proof of the above theorem:
+	\begin{itemize}
+	 \item For every $k$-clause $C=(x_1 \lor x_2 \lor \cdots \lor x_k)$, we introduce new variables $y_3,y_4,\dots,y_{k-1}$ and replace $C$ by:
+	 $$(x_1\lor x_2\lor y_3)\land (\bar{y}_3 \lor x_3 \lor y_4)\land (\bar{y}_4 \lor x_4 \lor y_5)\land \cdots \land (\bar{y}_{k-1} \lor x_{k-1} \lor x_k)$$
+	\end{itemize}
+	\pause
+      \item If we use the above reduction, we'll \textbf{fail}:\\
+	    For each clause we introduce $k-3$ variables, thus the new formula has $n+(k-3)m$ variables.
+      \item If we can solve $\TSAT$ in subexponential time, suppose $\bO{2^{\varepsilon n}}$ for some $\varepsilon>0$, then the above reduction algorithm
+      gives us $\bO{2^{\varepsilon (n+(k-3)m)}}$. If $m=\bO{n^2}$, then it's a disaster.}
+    \end{itemize}
+
+   }
+   
+\frame{
+    \frametitle{The Need for Sparsification}
+    \begin{itemize}
+     \item We clearly need an intermediate step here:
+    \end{itemize}
+    \vfill
+    \begin{theorem}{The Sparsification Lemma}
+     For all $\varepsilon >0$ and $q>0$, there is a constant $C=C(\varepsilon, q)$ such that any $q$CNF formula $\phi$ with $n$ variables can be
+     expressed as $\phi=\bigvee_{i=1}^t \psi_i$, where $t \le 2^{\varepsilon n}$ and each $\psi_i$ is a $q$CNF formula over the same variable set as $\phi$
+     and at most $Cn$ clauses.\\
+     This disjunction can be computed in $\bOs{2^{\varepsilon n}}$ time.
+    \end{theorem}
+    \vfill
+    \begin{itemize}
+     \item Using the above lemma, we can ``sparsify'' the $k$CNF formula, in order to avoid the previously mentioned phenomena.
+    \end{itemize}
+   }   
+   
+\frame{
+    \frametitle{Exponential Time Hypothesis}
+	\metroset{block=fill}    
+    	\begin{alertblock}{Theorem}
+	  $\SETH \Rightarrow \ETH$
+	 \end{alertblock}
+	 \textbf{Proof.}
+	 \begin{itemize}
+	  \item Assume, for the sake of contradiction, that $s_3=0$.
+	  \item So, for every $c>0$ there exists algorithm $A_c$ solving $\TSAT$ in $\bOs{2^{cn}}$ time.
+	  \pause\vfill
+	  \item Consider the following method for solving $qSAT$:
+		\begin{itemize}
+		 \item Given formula $\phi$, apply the sparsification lemma for some $\varepsilon>0$.
+		 \item We now have in $\bOs{2^{\varepsilon n}}$ time at most $2^{\varepsilon n}$ $\psi_i$'s, $\phi$ is satisfiable iff any of the $\psi_i$'s is,
+		 and each $\psi_i$ has at most $C(\varepsilon,q)n$ clauses.
+		 \item Now apply the classic reduction from $\mathtt{qSAT}$ to $\TSAT$ on any $\psi_i$ (recall that for every $q$-clause of $\psi_i$ we introduce
+		 $q-3$ new variables and $q-2$ new clauses).
+		 \item This results in a 3CNF formula $\psi_i'$ with at most $(1+qC(\varepsilon,q))n$ variables.
+		\end{itemize}
+
+	 \end{itemize}    
+   }
+   \frame{
+    \frametitle{Exponential Time Hypothesis}
+	\metroset{block=fill}    
+    	\begin{alertblock}{Theorem}
+	  $\SETH \Rightarrow \ETH$
+	 \end{alertblock}
+	 \textbf{Proof.} (\textit{cont'd})
+	 \begin{itemize}
+	 \vfill
+	  \item Now, if we apply the algorithm $A_\delta$ to $\psi_i'$, for some $\delta>0$, we can solve satisfiability of $\psi_i'$ in
+	  $\bOs{2^{\delta' n}}$, for $\delta'=\delta \cdot (1+qC(\varepsilon,q))$.
+	  \vfill
+	  \item By applying the procedure to all $\psi_i$'s, we can solve satisfiability of $\phi$ in $\bOs{2^{\delta'' n}}$, for $\delta''=\varepsilon+\delta'=\varepsilon+\delta \cdot (1+qC(\varepsilon,q))$.
+	 \vfill
+	 \item Since $s_3=0$, we can choose $\varepsilon$ and $\delta$ arbitrarily close to $0$, so $\delta''$ is arbitrarily close to $0$, hence $s_k=0$ for $k\ge 3$, which contradicts \SETH. \hfill $\Box$
+
+
+	 \end{itemize}
+
+    
+   }

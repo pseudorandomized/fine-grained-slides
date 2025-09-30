@@ -1,0 +1,111 @@
+% Author: Antonis Antonopoulos, 2018
+\frame{
+  \frametitle{Fine-Grained Reductions}
+\begin{definition}{Fine-Grained Reduction}
+ Let $a(n), b(n)$ be nondecreasing functions of $n$.\\
+ Problem $A$ is $(a,b)$-reducible to problem $B$ ($A \le_{a,b} B$), if:\\ $\forall \varepsilon>0\ \exists \delta >0$, 
+ an algorithm $F$ with oracle access to $B$,
+ 
+ \begin{itemize}
+  \item $F$ runs in at most $d\cdot a^{1-\delta}(n)$ time
+  \item $F$ makes at most $k(n)$ oracle queries adaptively\\ {\small(the $j^{th}$ instance $B_{j}$ is a function of $\{B_i,a_i\}_{1\le i<j}$)}
+  \item The sizes $|B_{i}|=n_i$ for any choice of oracle answers $a_i$ obey the inequality:
+	$$ \sum_{i=1}^{k(n)}b^{1-\varepsilon}(n_i) \le d \cdot a^{1-\delta}(n)$$
+ \end{itemize}
+\end{definition}
+
+\begin{itemize}
+ \item \small Improvements over $b(n)$ for $B$ imply inprovements over $a(n)$ for $A$.
+\end{itemize}
+}
+
+\frame{
+    \frametitle{The Orthogonal Vectors Problem}
+    
+    \begin{itemize}
+     \item A key problem for understanding fine-grained reductions is the Orthogonal Vectors problem.
+    \end{itemize}
+    
+    \begin{definition}{Orthogonal Vectors ($\OV$)}
+    Let $d=\omega(\log n)$. Given two sets $A, B \cs \zos$, with $|A|=|B|=n$,
+    decide whether there exist $a \in A, b\in B$ such that $a \cdot b = 0$.
+    \end{definition}
+
+    \begin{definition}{$k$-Orthogonal Vectors ($\kOV$)}
+    Let $d=\omega(\log n)$. Given sets $A_1,\dots,A_k \cs \zos$, with $|A_i|=n$ for all $i\in [k]$,
+    decide whether there exist $\alpha_1\in A_1,\dots ,\alpha_k\in A_k$ such that: $\alpha_1\cdot \alpha_2 \cdots \alpha_k=\sum_{i=1}^d\prod_{j=1}^k\alpha_j[\ i\ ]=0$.
+    \end{definition}
+    \begin{itemize}
+     \item Na\"{\i}ve solution in $\bO{n^kd}$ time.
+     \item Best known algorithm runs in $\bO{n^{k-1/\Theta(d/\log n)}}$ time.
+    \end{itemize}
+
+    \pause
+    \metroset{block=fill}
+    \begin{alertblock}{The $kOV$ Hypothesis}
+     There is no (randomized) algorithm that can solve $\kOV$ in $n^{k-\varepsilon}poly(d)$ time for constant $\varepsilon >0$.
+    \end{alertblock}
+}
+
+
+
+    
+\frame{
+  \frametitle{Fine-Grained Reductions}
+  
+\begin{theorem}{Williams 2005}
+$\SAT \fgred{2^n}{n^k} \kOV$	
+\end{theorem}
+\pause
+
+\textbf{Proof.}
+\begin{itemize}
+ \item Let $F(n,m)$ be the given formula.
+ \item We can assume, due to the Sparsification Lemma, that $F$ has $\bO{n}$ clauses.
+ \item Split the $n$ variables into $k$ sets $V_1,\dots,V_k$.
+ \item For every $j \in [k]$, create a set $A_j$ containing a vector $\alpha^j(\phi)$ for each of the $N=2^{n/k}$ partial t.a.'s., where:
+ $$\alpha^j(\phi)[c]=0, \text{ iff the }c^{th}\text{ clause of }F\text{ is satisfied by }\phi.$$
+  \item If for some $\alpha_1(\phi_1), \alpha_2(\phi_2),\dots,\alpha_k(\phi_k)$: $\sum_c\prod_j \alpha_j(\phi_j)[c]=0$ , then for every $c$ 
+ there is some vector $\alpha_j(\phi_j)$ that is $0$ in $c$, so $\phi_j$ satisfies $c$.
+ \item Thus, the concatenation $\bigcirc_{\ell=1}^k \phi_\ell$ satisfies all clauses.
+
+\end{itemize}
+}
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+\begin{theorem}{Williams 2005}
+$\SAT \fgred{2^n}{n^k} \kOV$	
+\end{theorem}
+
+\textbf{Proof.} (cont'd)
+\begin{itemize}
+
+  \item Conversely, if $\phi$ satisfies all clauses, then $\phi_{j}=\phi\upharpoonright_{V_j}$ and so $\sum_c\prod_j \alpha_j(\phi_j)[c]=0$.
+  \item So, if we can solve $\mathtt{kOV}$ in $N^{k-\varepsilon}poly(m)$ time in $\zo^m$, then we can solve $\kSAT$ in 
+  $(2^{n/k})^{k-\varepsilon}poly(m)=2^{n(1-\varepsilon')}poly(m)$, contradicting SETH.\hfill $\Box$
+\end{itemize}
+\vfill\pause
+\begin{itemize}
+ \item It is simply to see that $\kOV \fgred{n^k}{n^{k-1}} \mathtt{(k-1)OV} \cdots \fgred{n^3}{n^2}\mathtt{2OV}$.
+ \item So, $\mathtt{2OV}$ is the hardest of these problems.
+ \item The above reduction can be routed through $\mathtt{kDOMINATING\ SET}$.
+\end{itemize}
+
+}
+% 
+% \frame{
+%   \frametitle{Fine-Grained Reductions}
+% \begin{theorem}{}
+% $HS \le OV$
+% \end{theorem}
+% 
+% }
+% 
+% \frame{
+%   \frametitle{Fine-Grained Reductions}
+% \begin{theorem}{}
+% Graph Diameter 2 3
+% \end{theorem}
+% 
+% }

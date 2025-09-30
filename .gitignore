@@ -1,0 +1,11 @@
+*.out
+*.log
+*.bbl
+*.blg
+*.backup
+*.aux
+*.bak
+*.toc
+*.nav
+*.snm
+*.vrb

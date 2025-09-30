@@ -1,0 +1,80 @@
+% Author: Antonis Antonopoulos, 2018
+% COMPILE WITH XELATEX !!
+\documentclass[10pt]{beamer}
+  
+\usetheme{metropolis}
+\usepackage{appendixnumberbeamer}
+\include{0CC}
+
+\usepackage{fontspec}
+\setmainfont{Utopia}
+\setsansfont{Utopia}
+\setmathrm{Utopia}
+\setmonofont{Utopia}
+\setromanfont{Utopia}
+
+\usepackage{booktabs}
+\usepackage{pgfplots}
+  \usepgfplotslibrary{dateplot}
+\usepackage{xspace}
+\newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}
+\usepackage{pgf}
+\usepackage{tikz}
+\usetikzlibrary{arrows,automata}
+\usetikzlibrary{positioning}
+\usetikzlibrary{mindmap,trees}
+\usetikzlibrary{positioning, shapes}
+\tikzset{
+    state/.style={
+           rectangle,
+           rounded corners,
+           draw=black, very thick,
+           minimum height=2em,
+           inner sep=2pt,
+           text centered,
+           },
+}
+\usepackage{amssymb}
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{itemize subitem}[ball]
+
+\title{Fine-Grained Complexity}
+\subtitle{An Introduction}
+\date{9/11/2018}
+\author{Antonis Antonopoulos}
+\institute{CoReLab, NTUA}
+% \titlegraphic{\hfill\includegraphics[height=1.5cm]{logo.pdf}}
+\renewenvironment{theorem}{\metroset{block=fill}\begin{alertblock}{Theorem}}{\end{alertblock}}
+\renewenvironment{theorem}[1]{ \metroset{block=fill} \begin{alertblock}{Theorem (#1)}}{\end{alertblock}}
+\renewenvironment{definition}[1]{ \metroset{block=fill} \begin{block}{#1}}{\end{block}}
+\newenvironment{cor}{ \metroset{block=fill} \begin{alertblock}{Corollary}}{\end{alertblock}}
+\begin{document}
+
+\maketitle
+
+\frame{
+\frametitle{Table of contents}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hideallsubsections]
+}
+
+\section{Introduction}							\input{slides/introduction.tex}
+\section{ETH, SETH and implications}					\input{slides/eth.tex}
+\section{Fine-Grained Reductions}					\input{slides/reductions.tex}
+% \section{Hardness of Sequence Similarity Problems} 			\input{slides/strings.tex}
+% \section{Fine-Grained Non-Reducibility Results \& Other Implications} \input{slides/nonred.tex}
+% \section{Hardness of Approximation in P}				\input{slides/hoa.tex}
+
+% \begin{frame}[allowframebreaks]
+%     \frametitle{References}
+%     \bibliographystyle{plain}
+%     \nocite{*}
+%     \bibliography{b}
+% \end{frame}
+
+\frame[standout]{
+% \includegraphics[scale=0.2]{pics/vader.png}\\
+    \Huge Thank You!
+    
+}
+\end{document}

@@ -1,0 +1,221 @@
+% Author: Antonis Antonopoulos, 2018
+\frame{
+    \frametitle{NSETH and consequences}
+    
+    }
+    
+    \frame{
+    \frametitle{NSETH and consequences}
+    
+    }
+    
+    \frame{
+      \frametitle{Reminder: Circuit Complexity}
+      
+      \begin{definition}{Definition}
+	Let $T:\mathbb{N}\to\mathbb{N}$ be a proper complexity function. A $T(n)$\emph{-size circuit family} is a sequence $\{ C_{n}\}_{n \in \mathbb{N}}$ of 
+	Boolean circuits, where $C_n$ has $n$ inputs and a single output, and its size $|C_{n}|\le T(n)$ for every $n$. 
+      \end{definition}
+
+	\begin{itemize}
+	    \item These infinite families of circuits are defined arbitrarily: There is \textbf{no} pre-defined connection between the 
+		  circuits, and also we haven't any "guarantee" that we can construct them efficiently.
+      \end{itemize}
+
+\begin{definition}{Definition}
+We say that a language $L$ is in $\textbf{SIZE}(T(n))$ if there is a $T(n)$\emph{-size circuit family} $\{ C_{n}\}_{n \in \mathbb{N}}$, 
+such that $\forall x \in \{0,1\}^{n}$: $$x \in L\Leftrightarrow C_{n}(x)=1$$
+\end{definition} 
+    }
+    
+        \frame{
+      \frametitle{Reminder: Circuit Complexity}
+      
+      \begin{definition}{Definition}
+\textbf{$\mathbf{P}_{\mathbf{/poly}}$} is the class of languages that are decidable by polynomial size circuits families. 
+That is, $$\mathbf{P}_{\mathbf{/poly}}=\bigcup_{c\in\mathbb{N}} \textbf{SIZE}(n^{c})$$
+\end{definition}
+\pause
+\begin{itemize}
+ \item We define essential subclasses of $\Ppoly$:
+\end{itemize}
+
+\begin{definition}{Definition}
+A language $L$ is in $\NC{i}$ if $L$ is decided by a circuit family $\{C_{n}\}_{n \in \mathbb{N}}$, 
+where $C_n$ has gates with fan-in 2, $poly(n)$ size and $\bO{\log^{i}n}$ depth.
+$$\NC{}=\bigcup_{i \in \mathbb{N}} \NC{i}$$
+\end{definition}
+}
+
+\frame{     
+\frametitle{Reminder: Circuit Complexity}
+	\begin{definition}{Definition}
+	A language $L$ is in $\AC{i}$ if $L$ is decided by a circuit family $\{C_{n}\}_{n \in \mathbb{N}}$, 
+	where $C_n$ has gates with unbounded fan-in, $poly(n)$ size and $\bO{\log^{i}n}$ depth.
+	$$\AC{}=\bigcup_{i \in \mathbb{N}} \AC{i}$$
+	\end{definition}
+	\begin{definition}{Definition}
+	A language $L$ is in $\ACC{0}[m_1,\dots,m_k]$ 
+	if there is a circuit family $\{C_{n}\}_{n \in \mathbb{N}}$ where $C_n$ has gates with unbounded fan-in, $poly(n)$ size and $\bO{1}$ depth, 
+	and $MOD_{m_1},\dots,MOD_{m_{k}}$ gates accepting $L$. $$\ACC{0}=\bigcup_{m_{1},\dots,m_{k}} \ACC{0}[m_1,\dots,m_k]$$
+	\end{definition}
+
+    }
+    
+        \frame{
+      \frametitle{Reminder: Circuit Complexity}
+      
+      \begin{itemize}
+       \item Solving satisfiability problems faster than exhaustive search leads to new lower bounds:
+      \end{itemize}
+      \begin{theorem}{Williams, 2011}
+       Let $\mathcal{C}$ be a class of poly-size circuits closed under composition, containing $\AC{0}$. There is a $k>0$ 
+       such that, if $\mathcal{C}$-$\SAT$ on $n$ variables and $n^c$ size can be solved in $\bO{2^n/n^k}$ time for every $c$, then $\NTIME{2^n} \nsubseteq \mathcal{C}$.
+      \end{theorem}
+      \pause
+      \begin{itemize}
+       \item \textbf{Any nontrivial improvement} over exhaustive search for $\mathtt{CIRCUIT\ SAT}$ would imply superpolynomial 
+       circuit lower bounds for $\NEXP$: 
+       If $\mathtt{CIRCUIT\ SAT}$ on circuits on $n$ inputs and $poly(n)$ gates can be solved in $2^n\cdot \frac{poly(n)}{s(n)}$ 
+       deterministically for a superpolynomial $s$, then $\NEXP \nsubseteq \Ppoly$.
+      \end{itemize}
+      \begin{cor}
+       $$\NEXP \nsubseteq \ACC{0}$$
+      \end{cor}
+   }
+    
+        \frame{
+      \frametitle{SETH and Circuit Lower Bounds}
+            \begin{theorem}{Williams, 2011}
+       If  $\mathtt{CIRCUIT\ SAT}$ on circuits on $n$ inputs and $m$ gates is solvable in 
+       $\bO{2^{(1-\delta)n}poly(m)}$ deterministic time for some $\delta>0$, then there is an $\varepsilon>0$ and a language
+       in $\E^{\NP}$ that does not have $2^{\varepsilon n}$ size circuits.
+      \end{theorem}
+      \vfill
+      \begin{itemize}
+       \item Refuting \textsc{SETH} implies that $\E^{\NP}$ does not have (Valiant's) linear-size series parallel circuits 
+       (\textit{a special kind of log-depth circuits}).
+       \vfill
+       \item If we want to analyze a circuit and treat it as a black box, any algorithm needs $\Omega(2^n)$ in the worst case.
+       \vfill
+       \item A clever algorithm would attemp to analyse the circuit in order to decide satisfiability in $2^{o(n)}$. 
+	    Whether this is possible, it depends of how complex and obfuscating the representation is.
+	    \vfill
+       \item For each class of circuits we define the corresponding $\mathcal{C}$-\textsc{SETH} ($\NC{}$-\textsc{SETH}, for example).
+      \end{itemize}
+    }
+
+    \frame{
+    \frametitle{Branching Programs}
+    \begin{definition}{Branching Programs}
+     A \emph{nondeterministic Branching Program} is a layered directed multigraph
+     with two specified nodes $s$ and $t$, such that:
+     \begin{itemize}
+     \item Each wire is labeled by a literal ($x_i$ or $\lnot x_i$).
+     \item An input $x=(x_1\cdots x_n) \in \zon$ switches on the wires whose literals are satisfied.
+     \item A nondeterministic Branching Program \emph{accepts} the input $x \in \zon$ if there exists a path from $s$ to $t$ consistent
+     with $x$ (along all the wires switched on by $x$).
+      \item The nodes are organized in $T$ layers.
+      \item Each layer has width $W$.
+      \item The size of a Branching program is the total number of edges.
+     \end{itemize}
+    \end{definition}
+    }
+    
+         \frame{
+	  \frametitle{Branching Programs}
+	      \begin{definition}{Definition ($\SATBP$)}
+     Given a Branching Program $P$ on $n$ boolean inputs, decide if \emph{there exists} an assignment to the variables
+     that makes $P$ accept.
+    \end{definition}
+	  \vfill
+	  \begin{theorem}{Barrington}
+	   Any fan-in $2$, depth $d$ circuit can be converted into an equivalent Branching Program of width $5$ and size $4^d$, over
+	   the same set of inputs.	   
+	  \end{theorem}
+
+
+	  \begin{itemize}
+	   \item So, any circuit with fan-in $2$ and polylog depth can be expressed as a Branching Program of $2^{polylog}$ layers
+	   and constant width.
+	  \end{itemize}
+	  \vfill\pause
+	        \begin{theorem}{[AHWW16]}
+    There is a reduction from $\SATBP$ on $n$ variables, width $W$ and $T$ layers to an instance of $\ED$ or $\LCS$
+    on two binary sequences of length $N=2^{n/2}\cdot T^{\bO{\log W}}$, and the reduction runs in $\bO{N}$ time.
+    \end{theorem}
+
+    
+    }
+    
+    
+    \frame{
+    \frametitle{Similarity Measures and Circuit Lower Bounds}
+    
+\begin{cor}
+ If $\ED$ or $\LCS$ on two binary sequences of length $N$ is in $\bO{N^{2-\varepsilon}}$ time for some $\varepsilon>0$, then
+ the complexity class $\E^{\NP}$ does not have:
+ \begin{itemize}
+  \item non-uniform $2^{o(n)}$-size Boolean Formulas.
+  \item non-uniform $o(n)$-depth circuits of bounded fan-in.
+  \item non-uniform $2^{o(\sqrt{n})}$-size nondeterministic Branching Programs.
+ \end{itemize}
+ Furthermore, $\NE \nsubseteq \NC{}$.
+
+ 
+\end{cor}
+
+   }
+
+            \frame{
+    \frametitle{Shaving Logs}
+      \begin{itemize}
+       \vfill
+       \item Recall that the best algorithm for $\ED$ runs in $\bO{n^2/log^2 n}$ time.
+       \vfill
+       \item These improvements are known as ``shaving log factors''.
+       \vfill
+       \item How many log factors can we shave? Can this lead to an $n^2/log^{\omega(1)}n$ algorithm?
+       \vfill
+       \item If $\LCS$ can be solved in e.g. $\bO{n^2/\log^{c}n}$ for every $c>0$, then by using the above reduction 
+       and Barrington's Theorem, we can solve $\SAT$ on formulas better than exhaustive search and obtain lower bounds:
+      \end{itemize}
+
+        \begin{cor}
+     If \texttt{EDIT DISTANCE} of \texttt{LCS} on two binary sequences of length $N$ can be solved in $\bO{n^2/ \log^c n}$ \emph{for every} $c>0$, then 
+     $\NE$ is not in (non-uniform) $\NC{1}$.
+    \end{cor}
+    }
+    
+    
+            \frame{
+    \frametitle{Shaving Logs}
+    
+    }
+            \frame{
+    \frametitle{Shaving Logs}
+    
+    }
+        
+            \frame{
+    \frametitle{Other \textsc{SETH} Variants}
+    \begin{itemize}
+     \item $\AM$-\textsc{SETH}, $\MA$-\textsc{SETH}? (\textit{There is no $\bO{1}$-round probabilistic proof system that can refute 
+	   $k$-CNFs in $2^{n-\Omega(n)}$ time.})
+    \end{itemize}
+    \pause
+    \begin{theorem}{Williams, 2016}
+     There is a probabilistic verifier $V$ where, for every Boolean Circuit $C$ on $n$ variables of $o(n)$ depth and bounded fan-in:
+     \begin{itemize}
+      \item There is an $\bOs{2^{n/2}}$-bit proof that the number of $\SAT$ asignments to $C$ is a claimed value, and
+      \item The proof can be checked by $V$ with access to $C$, using $\bO{n}$ bits of randomness and $\bOs{2^{n/2}}$ time, with probability of error at most $1/poly(n)$.
+     \end{itemize}
+    \end{theorem}
+    
+    \begin{cor}
+     $\lnot \AM$-\textsc{SETH}, $\lnot \MA$-\textsc{SETH}.
+    \end{cor}
+
+
+    
+    }
