@@ -56,8 +56,8 @@
     \end{itemize}
     \vfill
     \begin{theorem}{The Sparsification Lemma}
-     For all $\varepsilon >0$ and $q>0$, there is a constant $C=C(\varepsilon, q)$ such that any $q$CNF formula $\phi$ with $n$ variables can be
-     expressed as $\phi=\bigvee_{i=1}^t \psi_i$, where $t \le 2^{\varepsilon n}$ and each $\psi_i$ is a $q$CNF formula over the same variable set as $\phi$
+     For all $\varepsilon >0$ and $k>0$, there is a constant $C=C(\varepsilon, k)$ such that any $k$CNF formula $\phi$ with $n$ variables can be
+     expressed as $\phi=\bigvee_{i=1}^t \psi_i$, where $t \le 2^{\varepsilon n}$ and each $\psi_i$ is a $k$CNF formula over the same variable set as $\phi$
      and at most $Cn$ clauses.\\
      This disjunction can be computed in $\bOs{2^{\varepsilon n}}$ time.
     \end{theorem}
@@ -76,16 +76,16 @@
 	 \textbf{Proof.}
 	 \begin{itemize}
 	  \item Assume, for the sake of contradiction, that $s_3=0$.
-	  \item So, for every $c>0$ there exists algorithm $A_c$ solving $\TSAT$ in $\bOs{2^{cn}}$ time.
+	  \item So, for every $\delta>0$ there exists algorithm $A_\delta$ solving $\TSAT$ in $\bOs{2^{\delta n}}$ time.
 	  \pause\vfill
-	  \item Consider the following method for solving $qSAT$:
+	  \item Consider the following method for solving $kSAT$:
 		\begin{itemize}
 		 \item Given formula $\phi$, apply the sparsification lemma for some $\varepsilon>0$.
 		 \item We now have in $\bOs{2^{\varepsilon n}}$ time at most $2^{\varepsilon n}$ $\psi_i$'s, $\phi$ is satisfiable iff any of the $\psi_i$'s is,
-		 and each $\psi_i$ has at most $C(\varepsilon,q)n$ clauses.
-		 \item Now apply the classic reduction from $\mathtt{qSAT}$ to $\TSAT$ on any $\psi_i$ (recall that for every $q$-clause of $\psi_i$ we introduce
-		 $q-3$ new variables and $q-2$ new clauses).
-		 \item This results in a 3CNF formula $\psi_i'$ with at most $(1+qC(\varepsilon,q))n$ variables.
+		 and each $\psi_i$ has at most $C(\varepsilon,k)n$ clauses.
+		 \item Now apply the classic reduction from $\mathtt{kSAT}$ to $\TSAT$ on any $\psi_i$ (recall that for every $k$-clause of $\psi_i$ we introduce
+		 $k-3$ new variables and $k-2$ new clauses).
+		 \item This results in a 3CNF formula $\psi_i'$ with at most $(1+kC(\varepsilon,k))n$ variables.
 		\end{itemize}
 
 	 \end{itemize}    
@@ -100,9 +100,9 @@
 	 \begin{itemize}
 	 \vfill
 	  \item Now, if we apply the algorithm $A_\delta$ to $\psi_i'$, for some $\delta>0$, we can solve satisfiability of $\psi_i'$ in
-	  $\bOs{2^{\delta' n}}$, for $\delta'=\delta \cdot (1+qC(\varepsilon,q))$.
+	  $\bOs{2^{\delta' n}}$, for $\delta'=\delta \cdot (1+kC(\varepsilon,k))$.
 	  \vfill
-	  \item By applying the procedure to all $\psi_i$'s, we can solve satisfiability of $\phi$ in $\bOs{2^{\delta'' n}}$, for $\delta''=\varepsilon+\delta'=\varepsilon+\delta \cdot (1+qC(\varepsilon,q))$.
+	  \item By applying the procedure to all $\psi_i$'s, we can solve satisfiability of $\phi$ in $\bOs{2^{\delta'' n}}$, for $\delta''=\varepsilon+\delta'=\varepsilon+\delta \cdot (1+kC(\varepsilon,k))$.
 	 \vfill
 	 \item Since $s_3=0$, we can choose $\varepsilon$ and $\delta$ arbitrarily close to $0$, so $\delta''$ is arbitrarily close to $0$, hence $s_k=0$ for $k\ge 3$, which contradicts \SETH. \hfill $\Box$
 
