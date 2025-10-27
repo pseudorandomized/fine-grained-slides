@@ -78,21 +78,40 @@
 \begin{theorem}{Williams 2005}
 $\SAT \fgred{2^n}{n^k} \kOV$	
 \end{theorem}
-\pause
+\pause\vfill
 
 \textbf{Proof.}
 \begin{itemize}
  \item Let $\psi(n,m)$ be the given formula.
- \item We can assume, due to the Sparsification Lemma, that $\psi$ has $\bO{n}$ clauses.
- \item Split the $n$ variables into $k$ sets $V_1,\dots,V_k$.
- \item For every $j \in [k]$, create a set $A_j$ containing a vector $\alpha^j(\phi)$ for each of the $N=2^{n/k}$ partial t.a.'s., where:
- $$\alpha^j(\phi)[c]=0, \text{ iff the }c^{th}\text{ clause of }F\text{ is satisfied by }\phi.$$
-  \item If for some $\alpha_1(\phi_1), \alpha_2(\phi_2),\dots,\alpha_k(\phi_k)$: $\sum_c\prod_j \alpha_j(\phi_j)[c]=0$ , then for every $c$ 
- there is some vector $\alpha_j(\phi_j)$ that is $0$ in $c$, so $\phi_j$ satisfies $c$.
- \item Thus, the concatenation $\bigcirc_{\ell=1}^k \phi_\ell$ satisfies all clauses.
-
-\end{itemize}
+ \vfill
+ \item We can assume, due to the Sparsification Lemma, that $\psi$ has $m=\bO{n}$ clauses.
+ \vfill
+ \item Split the $n$ variables into $k$ sets $V_1,\dots,V_k$.\vfill
+ \item For every $j \in [k]$, create a set $A_j$ containing a vector $\alpha^j(\phi)$ for each of the $N=2^{n/k}$ partial t.a.'s. $\phi$, where:
+ $$\alpha^j(\phi)[c]=0, \text{ iff the }c^{th}\text{ clause of }\psi\text{ is satisfied by }\phi.$$
+  \end{itemize}
 }
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{theorem}{Williams 2005}
+$\SAT \fgred{2^n}{n^k} \kOV$
+\end{theorem}
+\vfill
+
+\textbf{Proof.}
+\begin{itemize}
+  \item If for some $\alpha_1(\phi_1), \alpha_2(\phi_2),\dots,\alpha_k(\phi_k)$: $$\sum_c\prod_j \alpha_j(\phi_j)[c]=0$$
+  then \textbf{for every} $c$, \textbf{there is} some vector $\alpha_j(\phi_j)$ that is $0$ in $c$, so $\phi_j$ satisfies $c$.
+  \vfill
+  \item Thus, the concatenation $\bigcirc_{\ell=1}^k \phi_\ell$ satisfies all clauses.
+   \vfill
+  \item Conversely, if $\phi$ satisfies all clauses, then $\phi_{j}=\phi\upharpoonright_{V_j}$ and so $\sum_c\prod_j \alpha_j(\phi_j)[c]=0$.
+
+ \end{itemize}
+ }
+
 
 \frame{
   \frametitle{Fine-Grained Reductions}
@@ -103,18 +122,248 @@ $\SAT \fgred{2^n}{n^k} \kOV$
 \textbf{Proof.} (cont'd)
 \begin{itemize}
 
-  \item Conversely, if $\phi$ satisfies all clauses, then $\phi_{j}=\phi\upharpoonright_{V_j}$ and so $\sum_c\prod_j \alpha_j(\phi_j)[c]=0$.
-  \item So, if we can solve $\mathtt{kOV}$ in $N^{k-\varepsilon}poly(m)$ time in $\zo^m$, then we can solve $\kSAT$ in 
-  $(2^{n/k})^{k-\varepsilon}poly(m)=2^{n(1-\varepsilon')}poly(m)$, contradicting SETH.\hfill $\Box$
+  \item So, if we can solve $\mathtt{kOV}$ in $N^{k-\varepsilon}poly(m)$ time for some $\varepsilon>0$, then we can solve $\kSAT$ in:
+  $$\bO{(2^{n/k})m+(2^{n/k})^{k-\varepsilon}poly(m)}=\bO{2^{(1-\varepsilon')n}}$$
+contradicting SETH.\hfill $\Box$
 \end{itemize}
 \vfill\pause
 \begin{itemize}
  \item It is simply to see that $\kOV \fgred{n^k}{n^{k-1}} \mathtt{(k-1)OV} \cdots \fgred{n^3}{n^2}\mathtt{2OV}$.
- \item So, $\mathtt{2OV}$ is the hardest of these problems.
+ \vfill
+ \item So, $\mathtt{2OV}$ is the hardest of these problems.\vfill
  \item The above reduction can be routed through $k\mathtt{DOMINATING\ SET}$.
 \end{itemize}
 
 }
+
+
+\frame{
+
+\begin{tikzpicture}[>=Stealth, every node/.style={font=\small}, scale=0.65, transform shape]
+
+% ============= 1. Title ==================
+\node[font=\large\bfseries] at (0,4) {Reduction: \textsf{k-SAT} $\rightarrow$ \textsf{Orthogonal Vectors}};
+
+% ============= 2. SAT box ================
+\node[draw, rounded corners, inner sep=6pt] (sat) at (0,2.8) {
+  \begin{minipage}{5cm}
+    \textbf{Input:} CNF formula $F$ on $n$ vars, $m$ clauses\\[2pt]
+    \textbf{Goal:} is $F$ satisfiable?
+  \end{minipage}
+};
+
+% ============= 3. Split into halves ======
+\node[below left=0.7cm and 1.5cm of sat, draw, rounded corners, inner sep=4pt] (left) {
+  Left vars $X_L$
+};
+\node[below right=0.7cm and 1.5cm of sat, draw, rounded corners, inner sep=4pt] (right) {
+  Right vars $X_R$
+};
+\draw[->] (sat.south west)++(0.3,0) |- (left.north);
+\draw[->] (sat.south east)++(-0.3,0) |- (right.north);
+
+% ============= 4. Lists of partial assignments ======
+\foreach \i in {1,2,3} {
+  \node[draw, minimum width=2.4cm, minimum height=0.5cm, anchor=north] (A\i)
+        at ([yshift=-0.8*\i cm]left.south) {$a_{\i}$};
+  \node[draw, minimum width=2.4cm, minimum height=0.5cm, anchor=north] (B\i)
+        at ([yshift=-0.8*\i cm]right.south) {$b_{\i}$};
+  \node[draw, right=0.6cm of A\i, minimum height=0.5cm, fill=blue!5] (Av\i) {$v_A^{(\i)}\!\in\!\{0,1\}^m$};
+  \node[draw, left=0.6cm of B\i, minimum height=0.5cm, fill=orange!10] (Bv\i) {$v_B^{(\i)}\!\in\!\{0,1\}^m$};
+  \draw[->] (A\i.east) -- (Av\i.west);
+  \draw[->] (B\i.west) -- (Bv\i.east);
+}
+
+% ============= 5. OV test box =============
+% Place it lower so it doesn’t overlap vectors
+\node[draw, rounded corners, align=center, inner sep=8pt, below=3.0cm of sat, fill=gray!8] (ov) {
+  \textbf{OV test:} $\exists v_A,v_B$ with $v_A\cdot v_B = 0$?\\[2pt]
+  (orthogonal $\Leftrightarrow$ satisfying assignment)
+};
+
+% ============= 6. Arrows to OV test =======
+% Send mid arrows from middle vectors to OV box
+\begin{scope}[on background layer]
+  \draw[->,thick] (Av2.south) .. controls +(1,-0.8) and +(-1,0.8) .. (ov.north west);
+  \draw[->,thick] (Bv2.south) .. controls +(-1,-0.8) and +(1,0.8) .. (ov.north east);
+\end{scope}
+
+% ============= 7. Outcome boxes ===========
+\node[draw, rounded corners, fill=green!10, right=1.6cm of ov] (yes)
+  {orthogonal pair $\Rightarrow$ satisfiable};
+\node[draw, rounded corners, fill=red!10, below=0.4cm of ov] (no)
+  {no orthogonal pair $\Rightarrow$ unsatisfiable};
+\draw[->] (ov.east) -- (yes.west);
+\draw[->] (ov.south) -- (no.north);
+
+\end{tikzpicture}
+}
+
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{theorem}{Roditty, V. Williams 2013}
+If one can distinguish between diameter $2$ and $3$ in an undirected unweighted graph with $\bO{N}$ nodes and edges in
+$\bO{N^{\ 2-\varepsilon}}$ for some $\varepsilon>0$, then $\mathtt{2OV}$ on $n$ vectors in $d$ dimensions can be solved
+in $n^{2-\varepsilon} poly(d)$ time and $\SETH$ is false.
+\end{theorem}
+\pause
+
+\textbf{Proof.}
+\begin{itemize}
+\item Given an instance of $\mathtt{2OV}$, create a graph $G$ as follows:
+\item Vertices:
+\begin{itemize}
+\item For every vector $a\in A$, create a node $a \in V(G)$.
+\item For every vector $b\in A$, create a node $b \in V(G)$.
+\item For every vector $i\in [d]$, create a node $c_i \in V(G)$.
+\item Also, create $x,y\in V(G)$.
+ \end{itemize}
+ \end{itemize}
+}
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\textbf{Proof.} (cont'd)
+\begin{itemize}
+\item Edges:
+\begin{itemize}
+\item For every $a\in A$ and $i \in [d]$, if $a[i]=1$, then $(a,c_i) \in E(G)$.
+\item For every $b\in B$ and $i \in [d]$, if $b[i]=1$, then $(b,c_i) \in E(G)$.
+
+\item For every $a\in A$:  $(x,a) \in E(G)$, for every $i \in [d]$: $(x,c_i) \in E(G)$.
+\item For every $b\in B$:  $(y,b) \in E(G)$, for every $i \in [d]$: $(y,c_i) \in E(G)$.
+\item $(x,y) \in E(G)$.
+ \end{itemize}
+ \vfill\pause
+ \item If $a,b$ are \textbf{not} orthogonal, then $\exists i:\ a[i]=b[i]=1$.
+ \vfill
+ \item So $d(a,b)=2$ via the path through $c_i$.
+
+ \end{itemize}
+}
+
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\textbf{Proof.} (cont'd)
+\begin{itemize}
+ \item If $a,b$ are orthogonal, then there is no such $c_i$ and the shortest path from $a$ to $b$ goes through $(x,y)$, and $d(a,b)=3$.
+ \vfill
+ \item All nodes are at distance at most $2$ to $x,y,c_i$, hence the diameter is $3$ if there exists an orthogonal pair, and $2$ otherwise.
+
+\pause\vfill
+
+\item For $N=nd$, $|V(G)|$ and $|E(G)|$ are $\bO{N}$, so if this problem can be solved in $\bO{N^{\ 2-\varepsilon}}$ time for some $\varepsilon>0$, then
+$\mathtt{2OV}$ is in $\bO{(nd)^{2-\varepsilon}}=\bO{n^{2-\varepsilon}poly(d)}$ for some $\varepsilon>0$.\hfill $\Box$
+ \end{itemize}
+}
+
+
+
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+\begin{itemize}
+\item The small universe Hitting Set problem is a variation of the orthogonal vectors problem:
+ \end{itemize}
+\vfill
+\begin{definition}{Hitting Set Problem (HS)}
+ Given two sets $U,V$  of $n$ sets each over the universe $[d]$, where $d=\omega(\log n)$, determine whether there is a $u\in U$ that \emph{``hits''} every $v\in V$ in at least one element.
+ That is, \textbf{is there} a $u\in U$ such that \textbf{for all} $v\in V$ we have: $$ \sum_{i=1}^d u_i\cdot v_i >0$$
+\end{definition}
+}
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{itemize}
+\item Just as OV, the best known algorith for HS runs in $n^{2-o(1)}$ time. So, it makes sense to define:
+ \end{itemize}
+\vfill
+\begin{definition}{Hitting Set Conjecture (HSC)}
+In the word RAM model with $\bO{\log n}$ bit words, any algorithm requires $n^{2-o(1)}$ to determing if $U$ contains a vector that is \emph{not} orthogonal to \emph{any} vector in $V$.
+\end{definition}
+\pause\vfill
+\begin{itemize}
+\item We will show that $\mathtt{HSC} \Rightarrow \mathtt{OVC}$.
+ \end{itemize}
+
+}
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{theorem}{}
+$\mathtt{HS} \fgred{n^2}{n^2} 2\mathtt{OV}$
+\end{theorem}
+\pause\vfill
+%
+\textbf{Proof.}
+\begin{itemize}
+\item Let $U,V$ be an HS instance where $|U|=|V|=n$.
+\item Partition $U$ into $s$ sets $U_1,\dots, U_s$ of size at most $\lceil n/s \rceil \le 2n/s$ each, for a parameter $s$ to be set later.
+\vfill\pause
+\item For every choice of $i,j \in [s]$:
+\begin{itemize}
+\item While $(U_i,V_j)$ contains an orthogonal pair $(u,v)$, remove $u\in U$ and ask about $(U_i,V_j)$ again.
+\item If no orthogonal pair is found, continue to the next choice of $(i,j)$.
+\end{itemize}
+\vfill\pause
+\item At the end, if $U$ contains some $u$, it must be \textbf{non-orthogonal} to all vectors in $V$, hence the HS instance is a ``yes'' instance.
+\item Othewise, if $U$ is empty, then every $u\in U$ is orthogonal to some $v\in V$, and the HS instance is a ``no'' instance.
+
+  \end{itemize}
+}
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{theorem}{}
+$\mathtt{HS} \fgred{n^2}{n^2} 2\mathtt{OV}$
+\end{theorem}
+
+\textbf{Proof.} (cont'd)
+\begin{itemize}
+\item Every call to the OV oracle, either:
+\begin{itemize}
+\item returns an orthogonal pair $(u,v)$
+\item determines that no such pair  exists in $U_i \times V_j$.
+  \end{itemize}
+  \pause\vfill
+  \item The number of times an orthogonal pair can be returned is at most $n$.
+  \item Otherwise, the number of calls to OV that return a ``no'' are at most $s^2$.
+    \pause\vfill
+\item Thus, if we set $s=\sqrt{n}$, the number of OV instances created is at most $2n$ and their sizes are at most $2\sqrt{n}$.
+  \end{itemize}
+}
+
+
+\frame{
+  \frametitle{Fine-Grained Reductions}
+
+\begin{theorem}{}
+$\mathtt{HS} \fgred{n^2}{n^2} 2\mathtt{OV}$
+\end{theorem}
+
+\textbf{Proof.} (cont'd)
+\begin{itemize}
+\item Hence, for every $\varepsilon>0$, there is a fine-grained reduction, creating at most $2n$ instances of size at most $2\sqrt{n}$, and:
+$$\sum_{i=1}^{2n}n_{i}^{2-\varepsilon} \le 4\sum_{i=1}^{2n}n^{1-\varepsilon/2} = 8n^{2-\varepsilon/2}$$
+\vfill
+\item The  reduction does simple partitioning of the instance, and removals from $U$, hence it runs in $\bO{n^{2-\varepsilon/2}}$. \hfill $\Box$
+  \end{itemize}
+
+  }
 % 
 % \frame{
 %   \frametitle{Fine-Grained Reductions}
